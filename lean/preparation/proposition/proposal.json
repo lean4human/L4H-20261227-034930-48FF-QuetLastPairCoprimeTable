@@ -1,0 +1,142 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a(1)=1",
+      "id": "seedone",
+      "lean_fragment": "| 1 => [1]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(2)=2",
+      "id": "seedtwo",
+      "lean_fragment": "| 2 => [2, 1]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n-1)+a(n-2)",
+      "id": "pairsum",
+      "lean_fragment": "xs[0]?.getD 0 + xs[1]?.getD 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every positive integer <= and coprime to",
+      "id": "residues",
+      "lean_fragment": "1 ≤ r ∧ r ≤ s ∧ Nat.Coprime r s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "smallest positive integer",
+      "id": "minimum",
+      "lean_fragment": "sInf {k : ℕ | 1 ≤ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "not occurring earlier in the sequence",
+      "id": "unused",
+      "lean_fragment": "k ∉ xs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is also coprime to a(n)",
+      "id": "test",
+      "lean_fragment": "∀ r : ℕ, quetTest s r → Nat.Coprime r k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) =",
+      "id": "update",
+      "lean_fragment": "quetNext xs :: xs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1,2,3,5,4,9,13,8",
+      "id": "prefix",
+      "lean_fragment": "1, 2, 3, 5, 4, 9, 13, 8",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "69,127,56,183,239",
+      "id": "tail",
+      "lean_fragment": "69, 127, 56, 183, 239",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1,2,3,5",
+      "id": "size",
+      "lean_fragment": "quetData.length = 68",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)",
+      "id": "position",
+      "lean_fragment": "quetTerm (i + 1) = k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-99493666b389492a656a7b2a8a3748121c1ef36a",
+  "reading": {
+    "en": {
+      "contribution": "Check every displayed term in order, including both seeds and the first reversal of seven and eight.",
+      "credit": "Leroy Quet introduced the sequence in December 2006. Ray Chandler extended the table and gave the Mathematica program. The second calculation uses Michael De Vlieger’s factor test for Quet’s companion rule.",
+      "motivation": "At the eighth step the sum is twenty-two. Seven is still unused but must be tested against itself. Eight passes because every test integer is odd.",
+      "statement": "For Quet’s sequence testing coprimality against the reduced residues of the last two terms’ sum, the ordered values $a(1),\\ldots,a(68)$ are\n$$\\begin{gathered}\n1, 2, 3, 5, 4, 9, 13, 8, 7, \\\\\n15, 11, 16, 27, 43, 10, 53, 21, 32, \\\\\n59, 49, 6, 25, 31, 14, 45, 61, 64, \\\\\n125, 63, 47, 20, 67, 29, 12, 41, 71, \\\\\n28, 33, 73, 106, 179, 19, 18, 37, 55, \\\\\n23, 24, 79, 103, 26, 81, 107, 94, 201, \\\\\n295, 62, 17, 83, 40, 123, 163, 22, 185, \\\\\n69, 127, 56, 183, 239\n\\end{gathered}$$",
+      "title": "The first sixty-eight choices in Quet’s two-term coprimality rule"
+    },
+    "zh": {
+      "contribution": "按顺序核对原文列出的所有项，包括两个初值以及八先于七的情形。",
+      "credit": "Leroy Quet 于 2006 年 12 月给出数列。Ray Chandler 扩充数表并给出 Mathematica 程序。第二种复算方法采用 Michael De Vlieger 为 Quet 另一规则写出的素因子检验。",
+      "motivation": "第八步所用的和是二十二。七还没有用过，却要和自身比较。检验表里全是奇数，八通过了检验。",
+      "statement": "在 Quet 按前两项之和的简化剩余系检验互素性的数列中，逐行读出 $a(1),\\ldots,a(68)$ 依次为\n$$\\begin{gathered}\n1, 2, 3, 5, 4, 9, 13, 8, 7, \\\\\n15, 11, 16, 27, 43, 10, 53, 21, 32, \\\\\n59, 49, 6, 25, 31, 14, 45, 61, 64, \\\\\n125, 63, 47, 20, 67, 29, 12, 41, 71, \\\\\n28, 33, 73, 106, 179, 19, 18, 37, 55, \\\\\n23, 24, 79, 103, 26, 81, 107, 94, 201, \\\\\n295, 62, 17, 83, 40, 123, 163, 22, 185, \\\\\n69, 127, 56, 183, 239\n\\end{gathered}$$",
+      "title": "Quet 两项和互素规则的前六十八项"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-034930-48FF-QuetLastPairCoprimeTable",
+  "review_scope": {
+    "boundary_cases": "The ordered list includes both seeds. The sixty-six applications of the update end at the sixty-eighth position.",
+    "correspondence": {
+      "conclusion": "Each positive position through sixty-eight agrees with the corresponding displayed entry.",
+      "correspondence": "Each update sums the two newest terms. The bound on the test number is inclusive and its coprimality with that sum selects precisely the residue list. The candidate must be positive, unused anywhere and coprime to each test number. A prime above both the sum and all previous entries qualifies. The natural infimum therefore takes the least eligible value. Prepending this value puts it at the head of the new state. Default list values are never used at the required indices. A zero-based successful lookup in the literal list specifies the term one position higher. Together with the length this tests every printed entry.",
+      "definitions": "All indices and choices in the question are positive integers. The list at each state stores the entire prefix in reverse order. At every update there are at least two previous entries. The two head positions give the sum, whereas membership tests use the full list. The candidate may exceed the sum.",
+      "hypotheses": "Set $a(1)=1$ and $a(2)=2$. For each integer $n\\ge3$ put\n$$s=a(n-1)+a(n-2),\\qquad R(s)=\\{r\\in\\mathbb Z:1\\le r\\le s,\\ \\gcd(r,s)=1\\}.$$\nChoose $a(n)$ to be the least positive integer $k$ absent from $a(1),\\ldots,a(n-1)$ such that $\\gcd(r,k)=1$ for every $r\\in R(s)$. The bound $s$ applies only to $r$. An unused prime larger than $s$ always qualifies.",
+      "reviewer": "site-review-Y3FIEbQrdt7EwC6YtUEAZuux498EoVlAXgwTU4omF2I",
+      "scope": "The ordered list includes both seeds. The sixty-six applications of the update end at the sixty-eighth position.",
+      "source_statement": "For Quet’s sequence testing coprimality against the reduced residues of the last two terms’ sum, the ordered values $a(1),\\ldots,a(68)$ are\n$$\\begin{gathered}\n1, 2, 3, 5, 4, 9, 13, 8, 7, \\\\\n15, 11, 16, 27, 43, 10, 53, 21, 32, \\\\\n59, 49, 6, 25, 31, 14, 45, 61, 64, \\\\\n125, 63, 47, 20, 67, 29, 12, 41, 71, \\\\\n28, 33, 73, 106, 179, 19, 18, 37, 55, \\\\\n23, 24, 79, 103, 26, 81, 107, 94, 201, \\\\\n295, 62, 17, 83, 40, 123, 163, 22, 185, \\\\\n69, 127, 56, 183, 239\n\\end{gathered}$$"
+    },
+    "dependencies": "Natural numbers, coprimality, addition, finite lists, membership, recursion, infimum of a nonempty set of natural numbers and existence of arbitrarily large primes.",
+    "domains": "All indices and choices in the question are positive integers. The list at each state stores the entire prefix in reverse order. At every update there are at least two previous entries. The two head positions give the sum, whereas membership tests use the full list. The candidate may exceed the sum.",
+    "nonvacuity": "The list is nonempty and contains entries beyond both seeds, including the worked eighth step. Its last value is two hundred and thirty-nine.",
+    "preparer": "site-publication-99493666b389492a656a7b2a8a3748121c1ef36a",
+    "reviewer": "site-review-Y3FIEbQrdt7EwC6YtUEAZuux498EoVlAXgwTU4omF2I",
+    "source_sha256": "f2a6c5668f91959d5210514c41434221035506f5b4bc49a555332f5b933fadd9",
+    "target_digest": "b50cf7d7c2ac03f91e042d363e56e8209eb186fdd0446559a2ea17bb6df0a9c4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Leroy Quet",
+      "Ray Chandler"
+    ],
+    "locator": "Leroy Quet, OEIS A124653, revision eleven, lines two through five, displayed terms and rule using the last two terms, with offset one on line ten.",
+    "path": "README.md",
+    "prior_credit": "Leroy Quet introduced the sequence in December 2006. Ray Chandler extended the table and gave the Mathematica program. The second calculation uses Michael De Vlieger’s factor test for Quet’s companion rule.",
+    "revision": "99493666b389492a656a7b2a8a3748121c1ef36a",
+    "sha256": "f2a6c5668f91959d5210514c41434221035506f5b4bc49a555332f5b933fadd9"
+  },
+  "source_digest": "f2a6c5668f91959d5210514c41434221035506f5b4bc49a555332f5b933fadd9",
+  "sources": {
+    "README.md": {
+      "sha256": "f2a6c5668f91959d5210514c41434221035506f5b4bc49a555332f5b933fadd9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.GCD.Basic\nimport Mathlib.Order.Lattice.Nat\n\ndef quetTest (s r : ℕ) : Prop :=\n  1 ≤ r ∧ r ≤ s ∧ Nat.Coprime r s\n\nnoncomputable def quetNext (xs : List ℕ) : ℕ :=\n  let s := xs[0]?.getD 0 + xs[1]?.getD 0\n  sInf {k : ℕ | 1 ≤ k ∧ k ∉ xs ∧ ∀ r : ℕ, quetTest s r → Nat.Coprime r k}\n\nnoncomputable def quetPrefix : ℕ → List ℕ\n  | 0 => []\n  | 1 => [1]\n  | 2 => [2, 1]\n  | n + 3 =>\n    let xs := quetPrefix (n + 2)\n    quetNext xs :: xs\n\nnoncomputable def quetTerm (n : ℕ) : ℕ :=\n  (quetPrefix n).headD 0\n\ndef quetData : List ℕ :=\n  [1, 2, 3, 5, 4, 9, 13, 8, 7, 15, 11, 16, 27, 43, 10, 53, 21, 32, 59, 49, 6, 25, 31, 14, 45, 61, 64, 125, 63, 47, 20, 67, 29, 12, 41, 71, 28, 33, 73, 106, 179, 19, 18, 37, 55, 23, 24, 79, 103, 26, 81, 107, 94, 201, 295, 62, 17, 83, 40, 123, 163, 22, 185, 69, 127, 56, 183, 239]\n\ndef wishpool_target_prop : Prop :=\n  quetData.length = 68 ∧\n    ∀ i k : ℕ, quetData[i]? = some k → quetTerm (i + 1) = k\n",
+    "state": "preparing",
+    "target_digest": "b50cf7d7c2ac03f91e042d363e56e8209eb186fdd0446559a2ea17bb6df0a9c4"
+  },
+  "target_id": "proposition"
+}

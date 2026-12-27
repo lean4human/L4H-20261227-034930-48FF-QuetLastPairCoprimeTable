@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "b50cf7d7c2ac03f91e042d363e56e8209eb186fdd0446559a2ea17bb6df0a9c4",
-      "source": {
-        "revision": "99493666b389492a656a7b2a8a3748121c1ef36a",
-        "path": "README.md",
-        "sha256": "f2a6c5668f91959d5210514c41434221035506f5b4bc49a555332f5b933fadd9",
-        "authors": [
-          "Leroy Quet",
-          "Ray Chandler"
-        ],
-        "locator": "Leroy Quet, OEIS A124653, revision eleven, lines two through five, displayed terms and rule using the last two terms, with offset one on line ten.",
-        "prior_credit": "Leroy Quet introduced the sequence in December 2006. Ray Chandler extended the table and gave the Mathematica program. The second calculation uses Michael De Vlieger’s factor test for Quet’s companion rule."
-      },
       "reading": {
         "en": {
           "statement": "For Quet’s sequence testing coprimality against the reduced residues of the last two terms’ sum, the ordered values $a(1),\\ldots,a(68)$ are\n$$\\begin{gathered}\n1, 2, 3, 5, 4, 9, 13, 8, 7, \\\\\n15, 11, 16, 27, 43, 10, 53, 21, 32, \\\\\n59, 49, 6, 25, 31, 14, 45, 61, 64, \\\\\n125, 63, 47, 20, 67, 29, 12, 41, 71, \\\\\n28, 33, 73, 106, 179, 19, 18, 37, 55, \\\\\n23, 24, 79, 103, 26, 81, 107, 94, 201, \\\\\n295, 62, 17, 83, 40, 123, 163, 22, 185, \\\\\n69, 127, 56, 183, 239\n\\end{gathered}$$",
@@ -36,7 +23,44 @@
           "title": "Quet 两项和互素规则的前六十八项",
           "value": "按顺序核对原文列出的所有项，包括两个初值以及八先于七的情形。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The ordered list includes both seeds. The sixty-six applications of the update end at the sixty-eighth position.",
+        "correspondence": {
+          "conclusion": "Each positive position through sixty-eight agrees with the corresponding displayed entry.",
+          "correspondence": "Each update sums the two newest terms. The bound on the test number is inclusive and its coprimality with that sum selects precisely the residue list. The candidate must be positive, unused anywhere and coprime to each test number. A prime above both the sum and all previous entries qualifies. The natural infimum therefore takes the least eligible value. Prepending this value puts it at the head of the new state. Default list values are never used at the required indices. A zero-based successful lookup in the literal list specifies the term one position higher. Together with the length this tests every printed entry.",
+          "definitions": "All indices and choices in the question are positive integers. The list at each state stores the entire prefix in reverse order. At every update there are at least two previous entries. The two head positions give the sum, whereas membership tests use the full list. The candidate may exceed the sum.",
+          "hypotheses": "Set $a(1)=1$ and $a(2)=2$. For each integer $n\\ge3$ put\n$$s=a(n-1)+a(n-2),\\qquad R(s)=\\{r\\in\\mathbb Z:1\\le r\\le s,\\ \\gcd(r,s)=1\\}.$$\nChoose $a(n)$ to be the least positive integer $k$ absent from $a(1),\\ldots,a(n-1)$ such that $\\gcd(r,k)=1$ for every $r\\in R(s)$. The bound $s$ applies only to $r$. An unused prime larger than $s$ always qualifies.",
+          "reviewer": "site-review-Y3FIEbQrdt7EwC6YtUEAZuux498EoVlAXgwTU4omF2I",
+          "scope": "The ordered list includes both seeds. The sixty-six applications of the update end at the sixty-eighth position.",
+          "source_statement": "For Quet’s sequence testing coprimality against the reduced residues of the last two terms’ sum, the ordered values $a(1),\\ldots,a(68)$ are\n$$\\begin{gathered}\n1, 2, 3, 5, 4, 9, 13, 8, 7, \\\\\n15, 11, 16, 27, 43, 10, 53, 21, 32, \\\\\n59, 49, 6, 25, 31, 14, 45, 61, 64, \\\\\n125, 63, 47, 20, 67, 29, 12, 41, 71, \\\\\n28, 33, 73, 106, 179, 19, 18, 37, 55, \\\\\n23, 24, 79, 103, 26, 81, 107, 94, 201, \\\\\n295, 62, 17, 83, 40, 123, 163, 22, 185, \\\\\n69, 127, 56, 183, 239\n\\end{gathered}$$"
+        },
+        "dependencies": "Natural numbers, coprimality, addition, finite lists, membership, recursion, infimum of a nonempty set of natural numbers and existence of arbitrarily large primes.",
+        "domains": "All indices and choices in the question are positive integers. The list at each state stores the entire prefix in reverse order. At every update there are at least two previous entries. The two head positions give the sum, whereas membership tests use the full list. The candidate may exceed the sum.",
+        "evidence": {
+          "audit_sha256": "b27a8e683e273208a03b044d0fead9b7ec70fdae4d1b68f5472822a16e50378d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "94a3dd4f455bd5cb7ad63f699a192e88cfc0393390f56e85d5351c3201552e34"
+        },
+        "nonvacuity": "The list is nonempty and contains entries beyond both seeds, including the worked eighth step. Its last value is two hundred and thirty-nine.",
+        "preparer": "site-publication-99493666b389492a656a7b2a8a3748121c1ef36a",
+        "reviewer": "site-review-Y3FIEbQrdt7EwC6YtUEAZuux498EoVlAXgwTU4omF2I",
+        "source_sha256": "f2a6c5668f91959d5210514c41434221035506f5b4bc49a555332f5b933fadd9",
+        "target_digest": "b50cf7d7c2ac03f91e042d363e56e8209eb186fdd0446559a2ea17bb6df0a9c4"
+      },
+      "source": {
+        "authors": [
+          "Leroy Quet",
+          "Ray Chandler"
+        ],
+        "locator": "Leroy Quet, OEIS A124653, revision eleven, lines two through five, displayed terms and rule using the last two terms, with offset one on line ten.",
+        "path": "README.md",
+        "prior_credit": "Leroy Quet introduced the sequence in December 2006. Ray Chandler extended the table and gave the Mathematica program. The second calculation uses Michael De Vlieger’s factor test for Quet’s companion rule.",
+        "revision": "99493666b389492a656a7b2a8a3748121c1ef36a",
+        "sha256": "f2a6c5668f91959d5210514c41434221035506f5b4bc49a555332f5b933fadd9"
+      },
+      "state": "ready",
+      "target_digest": "b50cf7d7c2ac03f91e042d363e56e8209eb186fdd0446559a2ea17bb6df0a9c4"
     }
   }
 }
