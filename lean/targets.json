@@ -9,5 +9,34 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-034930-48FF-QuetLastPairCoprimeTable",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "b50cf7d7c2ac03f91e042d363e56e8209eb186fdd0446559a2ea17bb6df0a9c4",
+      "source": {
+        "revision": "99493666b389492a656a7b2a8a3748121c1ef36a",
+        "path": "README.md",
+        "sha256": "f2a6c5668f91959d5210514c41434221035506f5b4bc49a555332f5b933fadd9",
+        "authors": [
+          "Leroy Quet",
+          "Ray Chandler"
+        ],
+        "locator": "Leroy Quet, OEIS A124653, revision eleven, lines two through five, displayed terms and rule using the last two terms, with offset one on line ten.",
+        "prior_credit": "Leroy Quet introduced the sequence in December 2006. Ray Chandler extended the table and gave the Mathematica program. The second calculation uses Michael De Vlieger’s factor test for Quet’s companion rule."
+      },
+      "reading": {
+        "en": {
+          "statement": "For Quet’s sequence testing coprimality against the reduced residues of the last two terms’ sum, the ordered values $a(1),\\ldots,a(68)$ are\n$$\\begin{gathered}\n1, 2, 3, 5, 4, 9, 13, 8, 7, \\\\\n15, 11, 16, 27, 43, 10, 53, 21, 32, \\\\\n59, 49, 6, 25, 31, 14, 45, 61, 64, \\\\\n125, 63, 47, 20, 67, 29, 12, 41, 71, \\\\\n28, 33, 73, 106, 179, 19, 18, 37, 55, \\\\\n23, 24, 79, 103, 26, 81, 107, 94, 201, \\\\\n295, 62, 17, 83, 40, 123, 163, 22, 185, \\\\\n69, 127, 56, 183, 239\n\\end{gathered}$$",
+          "title": "The first sixty-eight choices in Quet’s two-term coprimality rule",
+          "value": "Check every displayed term in order, including both seeds and the first reversal of seven and eight."
+        },
+        "zh": {
+          "statement": "在 Quet 按前两项之和的简化剩余系检验互素性的数列中，逐行读出 $a(1),\\ldots,a(68)$ 依次为\n$$\\begin{gathered}\n1, 2, 3, 5, 4, 9, 13, 8, 7, \\\\\n15, 11, 16, 27, 43, 10, 53, 21, 32, \\\\\n59, 49, 6, 25, 31, 14, 45, 61, 64, \\\\\n125, 63, 47, 20, 67, 29, 12, 41, 71, \\\\\n28, 33, 73, 106, 179, 19, 18, 37, 55, \\\\\n23, 24, 79, 103, 26, 81, 107, 94, 201, \\\\\n295, 62, 17, 83, 40, 123, 163, 22, 185, \\\\\n69, 127, 56, 183, 239\n\\end{gathered}$$",
+          "title": "Quet 两项和互素规则的前六十八项",
+          "value": "按顺序核对原文列出的所有项，包括两个初值以及八先于七的情形。"
+        }
+      }
+    }
+  }
 }
